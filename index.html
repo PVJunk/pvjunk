@@ -42,7 +42,7 @@
   "url": "https://pvjunk.com",
   "telephone": "+1-484-238-0809",
   "priceRange": "$$",
-  "description": "Fast, reliable junk removal across Montgomery County, PA and surrounding areas. Use our Instant Quote tool for a transparent, no-commitment price.",
+  "description": "Fast, reliable junk removal in Norristown, West Norriton, East Norriton and nearby Montgomery County, PA. Use our Instant Quote tool for a transparent, no-commitment price.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Trooper",
@@ -299,7 +299,7 @@
   .step-desc{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300}
 
   /* COUNTY CARDS */
-  .counties-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px}
+  .counties-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:32px}
   .county-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:28px 20px;text-align:center;transition:background .2s,transform .2s}
   .county-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px)}
   .county-icon{width:36px;height:36px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1rem;color:rgba(255,255,255,0.8)}
@@ -403,7 +403,7 @@
     .nav-links{display:none}
     .hamburger{display:flex}
     /* COUNTIES */
-    .counties-grid{grid-template-columns:repeat(3,1fr)}
+    .counties-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 
     /* HERO */
     .hero{padding:100px 5% 60px;overflow-x:hidden}
@@ -490,7 +490,10 @@
     /* STEPS */
     .steps{grid-template-columns:1fr}
 
-    /* AREAS */
+    /* AREAS — 2 columns on phones; an odd last card spans both so the row doesn't look orphaned */
+    .counties-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .county-card{padding:24px 12px}
+    .county-card:last-child:nth-child(odd){grid-column:1/-1}
 
     /* WHY PANEL */
     .why-panel{padding:28px 20px}
@@ -595,7 +598,7 @@
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-content">
-      <div class="hero-tag">Serving Montgomery, Bucks, Philadelphia, Delaware & Chester Counties</div>
+      <div class="hero-tag">Serving Norristown, West Norriton, East Norriton & Nearby Montgomery County</div>
       <!-- Brand name is now the H1; tagline sits beneath as a styled sub-line -->
       <h1 class="hero-brand">PV Junk</h1>
       <p class="hero-tagline">Space. Reclaimed.</p>
@@ -664,7 +667,7 @@
 <section class="services" id="services">
   <p class="section-eyebrow">What We Do</p>
   <h2 class="section-title">Our Services</h2>
-  <p class="services-intro">Whether it's a single-item pickup or a full property cleanout, residential or commercial, we handle the job from start to finish. Same-day service available across the Greater Philadelphia area.</p>
+  <p class="services-intro">Whether it's a single-item pickup or a full property cleanout, residential or commercial, we handle the job from start to finish. Same-day service available in Norristown, West Norriton, East Norriton, and nearby Montgomery County towns.</p>
 
   <!-- Residential services block -->
   <div class="services-block">
@@ -797,13 +800,13 @@
   <div class="areas-inner">
     <p class="section-eyebrow">Where We Work</p>
     <h2 class="section-title">Service Areas</h2>
-    <p class="areas-subtitle">Proudly serving communities across the <strong>Greater Philadelphia area</strong>. Don't see your town? <a href="/service-areas.html" style="color:rgba(255,255,255,0.75);">View all towns we serve →</a></p>
+    <p class="areas-subtitle">Proudly serving <strong>Norristown, West Norriton, East Norriton</strong> and nearby Montgomery County towns. Don't see your town? <a href="/service-areas.html" style="color:rgba(255,255,255,0.75);">View all towns we serve →</a></p>
     <div class="counties-grid">
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Montgomery County</div><div class="county-state">Pennsylvania</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Bucks County</div><div class="county-state">Pennsylvania</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Delaware County</div><div class="county-state">Pennsylvania</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Philadelphia</div><div class="county-state">Pennsylvania</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Chester County</div><div class="county-state">Pennsylvania</div></div>
+      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Norristown</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">West Norriton</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">East Norriton</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">King of Prussia</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Collegeville</div><div class="county-state">Montgomery County</div></div>
     </div>
   </div>
 </section>
@@ -825,7 +828,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>We proudly serve <strong>Philadelphia, Montgomery County, Bucks County, and Delaware County</strong> — including 140+ towns and communities across the region.</p>
+            <p>We serve <strong>Norristown, West Norriton, East Norriton</strong> and nearby Montgomery County towns, from our base in West Norriton (19403).</p>
             <p>Not sure if we cover your area? Give us a call at <a href="tel:4842380809" style="color:var(--navy);font-weight:500;">(484) 238-0809</a> and we'll let you know right away.</p>
           </div>
         </div>
@@ -923,80 +926,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-  // All served towns
-  var allTowns = ['Abington','Ambler','Audubon','Bala Cynwyd','Bedminster','Bensalem','Blooming Glen','Blue Bell','Bridgeport','Bristol','Bryn Athyn','Buckingham','Carversville','Cedars','Chalfont','Cheltenham','Collegeville','Colmar','Conshohocken','Creamery','Croydon','Danboro','Darby','Doylestown','Dresher','Drexel Hill','Dublin','Durham','Eagleville','Earlington','East Greenville','Elkins Park','Erwinna','Essington','Fairless Hills','Fairview Village','Feasterville Trevose','Ferndale','Flourtown','Folcroft','Forest Grove','Fort Washington','Fountainville','Frederick','Furlong','Germantown','Gilbertsville','Gladwyne','Glenolden','Glenside','Green Lane','Gwynedd','Gwynedd Valley','Harleysville','Hatboro','Hatfield','Hilltown','Holicong','Holmes','Horsham','Huntingdon Valley','Jamison','Jenkintown','King Of Prussia','Kintnersville','Kulpsville','Lafayette Hill','Lahaska','Langhorne','Lansdale','Lansdowne','Lederach','Levittown','Line Lexington','Lumberville','Mainland','Mechanicsville','Merion Station','Milford Square','Mont Clare','Montgomeryville','Morrisville','Narberth','New Hope','Newtown','Norristown','North Wales','Norwood','Oaks','Oreland','Ottsville','Palm','Penns Park','Pennsburg','Perkasie','Perkiomenville','Philadelphia','Pineville','Pipersville','Plumsteadville','Plymouth Meeting','Point Pleasant','Pottstown','Prospect Park','Quakertown','Red Hill','Revere','Richboro','Richlandtown','Riegelsville','Royersford','Rushland','Salford','Salfordville','Sassamansville','Schwenksville','Sellersville','Sharon Hill','Silverdale','Skippack','Solebury','Souderton','Southampton','Spinnerstown','Spring House','Spring Mount','Sumneytown','Telford','Trumbauersville','Tylersport','Upper Black Eddy','Upper Darby','Valley Forge','Warminster','Warrington','Washington Crossing','West Point','Willow Grove','Worcester','Woxall','Wycombe','Wyncote','Wynnewood','Zieglerville','Zionhill'];
-
-  // Areas note search link
-  var areasNoteSearch = document.getElementById('areasNoteSearch');
-  if (areasNoteSearch) {
-    areasNoteSearch.addEventListener('click', function(e) {
-      e.preventDefault();
-      openLocationSearch();
-    });
-  }
-
-  // Location search modal
-  var mmLocationSearch = document.getElementById('mmLocationSearch');
-  var locationModal = document.getElementById('locationModal');
-  var modalClose = document.getElementById('modalClose');
-  var locationInput = document.getElementById('locationInput');
-  var locationResults = document.getElementById('locationResults');
-  var locationResultMsg = document.getElementById('locationResultMsg');
-
-  function openLocationSearch() {
-    if (locationModal) {
-      locationModal.classList.add('open');
-      document.getElementById('mobileMenu').classList.remove('open');
-      document.getElementById('hamburger').classList.remove('open');
-      setTimeout(function() { if (locationInput) locationInput.focus(); }, 100);
-    }
-  }
-
-  if (mmLocationSearch) {
-    mmLocationSearch.addEventListener('click', function(e) {
-      e.preventDefault();
-      openLocationSearch();
-    });
-  }
-  if (modalClose) {
-    modalClose.addEventListener('click', function() {
-      locationModal.classList.remove('open');
-      locationInput.value = '';
-      locationResults.innerHTML = '';
-      locationResultMsg.style.display = 'none';
-    });
-  }
-  locationModal && locationModal.addEventListener('click', function(e) {
-    if (e.target === locationModal) {
-      locationModal.classList.remove('open');
-      locationInput.value = '';
-      locationResults.innerHTML = '';
-      locationResultMsg.style.display = 'none';
-    }
-  });
-  if (locationInput) {
-    locationInput.addEventListener('input', function() {
-      var q = this.value.trim().toLowerCase();
-      locationResults.innerHTML = '';
-      locationResultMsg.style.display = 'none';
-      if (q.length < 2) return;
-      var matches = allTowns.filter(function(t) { return t.toLowerCase().includes(q); });
-      if (matches.length > 0) {
-        matches.slice(0, 6).forEach(function(town) {
-          var item = document.createElement('div');
-          item.className = 'location-result-item';
-          item.innerHTML = '✓ <strong>' + town + '</strong> — We serve this area!';
-          item.style.color = '#3dd68c';
-          locationResults.appendChild(item);
-        });
-      } else {
-        locationResultMsg.className = 'location-result no';
-        locationResultMsg.style.display = 'block';
-        locationResultMsg.innerHTML = '&#128577; We don\'t currently list <strong>' + this.value + '</strong> \u2014 give us a call and we\'ll let you know!';
-      }
-    });
-  }
-
   // Hamburger menu
   var hamburger = document.getElementById('hamburger');
   var mobileMenu = document.getElementById('mobileMenu');
@@ -1011,17 +940,6 @@ document.addEventListener('DOMContentLoaded', function() {
       link.addEventListener('click', function() {
         mobileMenu.classList.remove('open');
         hamburger.classList.remove('open');
-      });
-    });
-  }
-
-  // Area search
-  var areaInput = document.getElementById('areaSearchInput');
-  if (areaInput) {
-    areaInput.addEventListener('input', function() {
-      var q = this.value.trim().toLowerCase();
-      document.querySelectorAll('.area-tag').forEach(function(el) {
-        el.classList.toggle('hidden', q.length > 0 && !el.textContent.toLowerCase().includes(q));
       });
     });
   }
