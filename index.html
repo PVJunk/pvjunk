@@ -361,6 +361,36 @@
   .cta-contacts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
   .contact-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:14px 24px;color:var(--white);text-decoration:none;font-size:.95rem;font-weight:500;transition:background .2s,transform .15s}
   .contact-chip:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px)}
+
+  /* OUR WORK GALLERY: before/after composites (both halves baked into each image).
+     Navy-only styling on purpose: amber stays reserved for Instant Quote CTAs + focus ring.
+     Images keep their native 1200x940 ratio (aspect-ratio + object-fit:contain) so nothing is cropped. */
+  /* White bg: sits between Services (off-white) and Why (white); the Why panel is navy so the break still reads */
+  .work{background:var(--white)}
+  .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none}
+  .work-item{margin:0}
+  /* 7 photos: center the lone last photo instead of leaving it stranded on the left */
+  .work-item:last-child:nth-child(3n+1){grid-column:2}
+  .work-link{display:block;background:var(--off-white);border:1px solid var(--light-gray);border-radius:8px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+  .work-link:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(43,63,107,0.12)}
+  .work-link img{display:block;width:100%;height:auto;aspect-ratio:1200/940;object-fit:contain;background:var(--navy-deeper)}
+  .work-caption{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--navy-dark);margin-top:12px;line-height:1.3}
+  /* Large-view lightbox: native <dialog>, so Esc-to-close and focus handling come from the browser */
+  .work-lightbox{border:none;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;margin:auto;overflow:visible}
+  .work-lightbox::backdrop{background:rgba(22,34,64,0.9)}
+  .work-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(92vh - 48px);border-radius:6px;margin:0 auto}
+  .work-lightbox-caption{color:var(--white);text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:12px}
+  .work-lightbox-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:none;background:var(--white);color:var(--navy-dark);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
+  @media(max-width:960px){
+    .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .work-item:last-child:nth-child(3n+1){grid-column:auto}
+    .work-item:last-child:nth-child(2n+1){grid-column:1 / -1;justify-self:center;width:calc(50% - 9px)}
+  }
+  @media(max-width:600px){
+    .work-grid{grid-template-columns:1fr;gap:22px}
+    .work-item:last-child:nth-child(2n+1){grid-column:auto;width:auto}
+    .work-lightbox-close{top:8px;right:8px}
+  }
   footer{background:var(--navy-deeper);padding:44px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid rgba(255,255,255,0.06)}
   /* Footer text wordmark replaces the previous awkward base64 logo image */
   .footer-brand{font-family:'PT Serif',serif;font-weight:700;font-size:1.1rem;color:rgba(255,255,255,0.85);letter-spacing:-.2px}
@@ -769,6 +799,61 @@
   </div>
 </section>
 
+<!-- OUR WORK: before/after gallery. Grid shows 800px copies (-sm.jpg); click opens the full 1200px file -->
+<section class="work" id="work">
+  <p class="section-eyebrow">Our Work</p>
+  <h2 class="section-title">Space. Reclaimed.</h2>
+  <ul class="work-grid">
+    <li class="work-item">
+      <a href="/images/gallery/1-shed-cleared.jpg" class="work-link" data-caption="Shed taken down and hauled away">
+        <img src="/images/gallery/1-shed-cleared-sm.jpg" alt="Before and after: a backyard pile of shed panels, lumber and brush along a wooden fence, then the same fence line with the debris completely removed" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Shed taken down and hauled away</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/2-hot-tub-removal.jpg" class="work-link" data-caption="Hot tub removal">
+        <img src="/images/gallery/2-hot-tub-removal-sm.jpg" alt="Before and after: a wooden hot tub on a brick patio, then the patio with the hot tub removed" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Hot tub removal</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/3-shed-cleanout.jpg" class="work-link" data-caption="Shed cleanout">
+        <img src="/images/gallery/3-shed-cleanout-sm.jpg" alt="Before and after: a shed packed with toys, tools, a grill and tires, then the same shed emptied to a bare floor" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Shed cleanout</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/4-finished-room.jpg" class="work-link" data-caption="Finished room cleared out">
+        <img src="/images/gallery/4-finished-room-sm.jpg" alt="Before and after: boxes, bags, chairs and furniture piled against a wall, then the room cleared down to the bare floor" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Finished room cleared out</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/5-basement-corner.jpg" class="work-link" data-caption="Basement storage corner">
+        <img src="/images/gallery/5-basement-corner-sm.jpg" alt="Before and after: a basement corner crowded with trash bags, lumber and bins, then the corner cleared with only a few storage bins left" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Basement storage corner</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/6-living-room.jpg" class="work-link" data-caption="Living room cleared">
+        <img src="/images/gallery/6-living-room-sm.jpg" alt="Before and after: a worn sofa covered in boxes in a wood-paneled living room, then the same room empty" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Living room cleared</p>
+    </li>
+    <li class="work-item">
+      <a href="/images/gallery/7-sitting-room.jpg" class="work-link" data-caption="Sitting room cleared">
+        <img src="/images/gallery/7-sitting-room-sm.jpg" alt="Before and after: a recliner, lamp, boxes and clutter in a small sitting room, then the room cleared with a cabinet and rug left in place" width="800" height="627" loading="lazy" decoding="async">
+      </a>
+      <p class="work-caption">Sitting room cleared</p>
+    </li>
+  </ul>
+  <dialog class="work-lightbox" id="workLightbox" aria-label="Larger photo">
+    <button type="button" class="work-lightbox-close" id="workLightboxClose" aria-label="Close larger photo">×</button>
+    <img id="workLightboxImg" alt="">
+    <p class="work-lightbox-caption" id="workLightboxCaption"></p>
+  </dialog>
+</section>
+
 <section class="why" id="why">
   <div>
     <p class="section-eyebrow">Why PV Junk</p>
@@ -953,6 +1038,32 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!isOpen) item.classList.add('open');
     });
   });
+
+  // Our Work lightbox. Links point at the full-size photo, so without JS (or an old browser
+  // with no <dialog>) a click just opens the image. With JS we show it in the dialog instead.
+  var lb = document.getElementById('workLightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    var lbImg = document.getElementById('workLightboxImg');
+    var lbCap = document.getElementById('workLightboxCaption');
+    var lbOpener = null;
+    document.querySelectorAll('.work-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        lbOpener = link;
+        lbImg.src = link.getAttribute('href');
+        lbImg.alt = link.querySelector('img').alt;
+        lbCap.textContent = link.getAttribute('data-caption') || '';
+        lb.showModal();
+      });
+    });
+    document.getElementById('workLightboxClose').addEventListener('click', function() { lb.close(); });
+    // Click on the dark backdrop (outside the photo) closes it
+    lb.addEventListener('click', function(e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', function() {
+      lbImg.removeAttribute('src');
+      if (lbOpener) lbOpener.focus();
+    });
+  }
 
 });
 </script>
