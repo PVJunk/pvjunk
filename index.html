@@ -250,6 +250,12 @@
   .service-card>.service-name,.service-card>.service-desc{position:relative;z-index:1}
   .service-name{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--navy-dark);margin-bottom:10px;line-height:1.2}
   .service-desc{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300}
+  /* Linked service card (Hot Tub & Pool): title is the link, ::after covers the card so the whole card is clickable */
+  .service-card-linked>.service-name{position:static}
+  .service-card-link{color:inherit;text-decoration:none}
+  .service-card-link::after{content:'';position:absolute;inset:0;z-index:3}
+  .service-card>.service-more{position:relative;z-index:1;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--navy)}
+  .service-card:hover .service-more{text-decoration:underline}
   /* Commercial CTA inside the Commercial block — directs business inquiries to phone/email since AI tool is residential-only */
   .services-commercial-cta{margin-top:24px;background:var(--navy-dark);border-radius:12px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:32px;color:var(--white);flex-wrap:wrap}
   .services-commercial-cta-text{flex:1;min-width:280px}
@@ -723,10 +729,12 @@
         <div class="service-name">Furniture & Appliance Removal</div>
         <p class="service-desc">Couches, sectionals, mattresses, refrigerators, washers, dryers, treadmills, and more — removed without scratching your floors or walls.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card service-card-linked">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18v6c0 2-2 3-4 3H7c-2 0-4-1-4-3zM8 4c-1 1-1 3 0 5m4-5c-1 1-1 3 0 5m4-5c-1 1-1 3 0 5"/></svg>
-        <div class="service-name">Hot Tub & Pool Removal</div>
+        <!-- Links to the dedicated page; the link's ::after stretches over the whole card so the card is clickable -->
+        <div class="service-name"><a href="/hot-tub-removal.html" class="service-card-link">Hot Tub & Pool Removal</a></div>
         <p class="service-desc">Specialty removals including hot tubs, above-ground pools, and large outdoor equipment. We bring the tools and the muscle.</p>
+        <p class="service-more" aria-hidden="true">Hot tub removal details →</p>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h18v3H3zm0 7h18v3H3zm0 7h18v3H3zM5 6h2v4H5zm4 0h3v4H9zm5 0h3v4h-3zm-9 7h3v4H5zm5 0h2v4h-2zm4 0h4v4h-4z"/></svg>
@@ -792,7 +800,7 @@
   <!-- Disposal commitment spans both blocks -->
   <div class="services-footer">
     <span class="services-footer-icon">♻️</span>
-    <span class="services-footer-text">All items disposed of responsibly — recycled, donated, or hauled to certified facilities whenever possible.</span>
+    <span class="services-footer-text">All items disposed of responsibly — recycled or donated whenever possible.</span>
   </div>
 </section>
 
@@ -963,7 +971,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>We're committed to responsible disposal. Items in good condition are donated to local charities or sold. Electronics and appliances are sent to certified recycling facilities. Only what truly can't be reused ends up at the landfill.</p>
+            <p>We're committed to responsible disposal. Items in good condition are donated to local charities or sold. Electronics and appliances are recycled whenever possible. Only what truly can't be reused ends up at the landfill.</p>
           </div>
         </div>
       </div>
