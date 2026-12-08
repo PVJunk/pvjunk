@@ -48,9 +48,9 @@
   .hero-google-rating{display:flex;align-items:center;gap:6px}
   .hero-google-num{font-size:.95rem;font-weight:700}
   .hero-google-stars{color:#FBBC04;font-size:.9rem;letter-spacing:1px}
-  .counties{background:var(--navy);padding:40px 5%;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .counties{background:var(--navy);padding:40px 5%;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .county-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:24px 16px;text-align:center}
-  .county-name{font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:4px}
+  .county-name{font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:4px;overflow-wrap:break-word}
   .county-state{font-size:.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px}
   .towns-section{padding:56px 5%}
   .towns-section h2{font-family:"Playfair Display",serif;font-size:2.5rem;font-weight:800;color:var(--navy-dark);margin-bottom:8px}
@@ -83,7 +83,7 @@
   .no-results{text-align:center;color:var(--muted);font-size:.95rem;padding:24px;display:none}
   @media(max-width:960px){.counties{grid-template-columns:repeat(3,1fr)}.towns-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:36px}.hero-left p{max-width:none}.hero-stat-num{font-size:clamp(1.8rem,7vw,2.3rem);min-width:115px}.hero-stat-num.smaller{font-size:clamp(1.3rem,5vw,1.7rem)}}
-  @media(max-width:600px){.counties{grid-template-columns:repeat(2,1fr)}.towns-grid{grid-template-columns:1fr}.cta-contacts{flex-direction:column;align-items:center}footer{flex-direction:column;align-items:center;text-align:center;gap:16px}.nav-right{gap:12px}.nav-back{font-size:.78rem;letter-spacing:0}.nav-cta-ai{padding:8px 14px;font-size:.82rem}}
+  @media(max-width:600px){.counties{grid-template-columns:repeat(2,minmax(0,1fr))}.towns-grid{grid-template-columns:1fr}.cta-contacts{flex-direction:column;align-items:center}footer{flex-direction:column;align-items:center;text-align:center;gap:16px}.nav-right{gap:12px}.nav-back{font-size:.78rem;letter-spacing:0}.nav-cta-ai{padding:8px 14px;font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -106,7 +106,7 @@
   <div class="hero-inner">
     <div class="hero-left">
       <h1>Our Service Areas</h1>
-      <p>PV Junk proudly serves Norristown, West Norriton, East Norriton and nearby Montgomery County towns. Find your town below — same-day service available!</p>
+      <p>PV Junk proudly serves Norristown, West Norriton, East Norriton, Lower Providence and nearby Montgomery County towns. Find your town below — same-day service available!</p>
     </div>
     <div class="hero-right" aria-label="Service area at a glance">
       <div class="hero-stat-line">
@@ -141,6 +141,7 @@
   <div class="county-card"><div class="county-name">Norristown</div><div class="county-state">Montgomery County</div></div>
   <div class="county-card"><div class="county-name">West Norriton</div><div class="county-state">Montgomery County</div></div>
   <div class="county-card"><div class="county-name">East Norriton</div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name">Lower Providence Township</div><div class="county-state">(Eagleville, Audubon, Trooper)</div><div class="county-state">Montgomery County</div></div>
   <div class="county-card"><div class="county-name">King of Prussia</div><div class="county-state">Montgomery County</div></div>
   <div class="county-card"><div class="county-name">Collegeville</div><div class="county-state">Montgomery County</div></div>
 </div>
@@ -152,7 +153,9 @@
     <span class="search-icon">&#128269;</span>
     <input type="text" id="townSearch" placeholder="Search your town or city...">
   </div>
-  <p class="no-results" id="noResults">No towns found. Give us a call — we may still serve your area!</p>
+  <!-- Starts empty + hidden; the search script fills the text only when a search matches zero towns,
+       so text-only readers, crawlers and no-CSS views never see "No towns found". -->
+  <p class="no-results" id="noResults" hidden></p>
   <div class="towns-grid" id="townsGrid">
       <div class="town-card"><span class="town-check">&#10003;</span> Ambler, PA</div>
       <div class="town-card"><span class="town-check">&#10003;</span> Audubon, PA</div>
@@ -243,7 +246,10 @@
       card.style.display = match ? 'flex' : 'none';
       if (match) visible++;
     });
-    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    var noResults = document.getElementById('noResults');
+    noResults.textContent = visible === 0 ? 'No towns found. Give us a call — we may still serve your area!' : '';
+    noResults.hidden = visible !== 0;
+    noResults.style.display = visible === 0 ? 'block' : 'none';
   });
 </script>
 </body>
