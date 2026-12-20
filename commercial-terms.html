@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Last updated: 2026-12-20 (new page: Commercial Service Terms, effective Dec 21, 2026; template copied from accessibility.html. Text is legal copy: do not reword.) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercial Service Terms | PV Junk</title>
+<meta name="description" content="PV Junk Commercial Service Terms for businesses and property managers: service plans, on-call service, loads, billing and cancellation.">
+<link rel="canonical" href="https://pvjunk.com/commercial-terms">
+<meta name="robots" content="index, follow">
+
+<!-- Fonts (match main site) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #2b3f6b; --navy-dark: #1e2e50; --navy-deeper: #162240;
+    --navy-light: #3a5080; --white: #ffffff; --off-white: #f6f8fc;
+    --light-gray: #e8edf5; --muted: #5a6377; --text-dark: #1a2540;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text-dark);line-height:1.6}
+
+  /* Accessibility — same patterns as main site */
+  .skip-link{position:absolute;top:-100px;left:0;background:var(--navy-dark);color:var(--white);padding:14px 20px;z-index:10001;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:0 0 6px 0;transition:top .15s}
+  .skip-link:focus{top:0;outline:2px solid #FFC107;outline-offset:-2px}
+  *:focus-visible{outline:2px solid #FFC107;outline-offset:2px;border-radius:2px}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+
+  /* Header — simplified version of main nav */
+  header{background:var(--navy-dark);padding:24px 5%;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'PT Serif',serif;color:var(--white);font-size:1.4rem;font-weight:700;text-decoration:none;letter-spacing:-.2px}
+  .logo-tag{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.78);font-weight:600;display:block;margin-top:2px;line-height:1}
+  .back-link{color:rgba(255,255,255,0.85);text-decoration:none;font-size:.92rem;font-weight:500;font-family:'DM Sans',sans-serif;transition:color .2s}
+  .back-link:hover{color:var(--white)}
+
+  /* Main content */
+  main{max-width:760px;margin:0 auto;padding:80px 5% 100px}
+  h1{font-family:'PT Serif',serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:700;color:var(--text-dark);margin-bottom:12px;line-height:1.15}
+  .lede{font-size:1.1rem;color:var(--muted);margin-bottom:48px;font-weight:300}
+  h2{font-family:'PT Serif',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin:40px 0 16px;line-height:1.25}
+  p{margin-bottom:16px;color:var(--text-dark);font-size:1rem}
+  ul{margin:0 0 20px 22px;color:var(--text-dark)}
+  ul li{margin-bottom:8px;font-size:1rem}
+  a{color:var(--navy);text-decoration:underline;font-weight:500}
+  a:hover{color:var(--navy-dark)}
+  .meta{margin-top:48px;padding-top:24px;border-top:1px solid var(--light-gray);font-size:.88rem;color:var(--muted)}
+  .contact-cta{background:var(--off-white);padding:24px 28px;border-radius:10px;margin:32px 0;border-left:4px solid var(--navy)}
+  .contact-cta p{margin-bottom:8px}
+  .contact-cta p:last-child{margin-bottom:0}
+
+  /* Footer — matches main site */
+  footer{background:var(--navy-deeper);color:var(--white);padding:50px 5% 40px;text-align:center}
+  .footer-brand{font-family:'PT Serif',serif;font-weight:700;font-size:1.1rem;color:rgba(255,255,255,0.85);letter-spacing:-.2px}
+  .footer-brand-tag{font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.78);font-weight:600;display:block;margin-top:2px;line-height:1}
+  .footer-info{font-size:.82rem;color:rgba(255,255,255,0.78);margin:18px 0;line-height:1.9}
+  .footer-info a{color:rgba(255,255,255,0.85);text-decoration:underline}
+  .footer-info a:hover{color:var(--white)}
+  .footer-copy{font-size:.76rem;color:rgba(255,255,255,0.72)}
+  .footer-copy a{color:rgba(255,255,255,0.85);text-decoration:underline}
+  .footer-copy a:hover{color:var(--white)}
+
+  @media (max-width:600px){
+    main{padding:50px 5% 70px}
+    header{padding:18px 5%}
+  }
+  /* Terms pages: contact line + print layout (full text visible, no site chrome) */
+  .terms-contact{margin-top:48px;padding-top:24px;border-top:1px solid var(--light-gray);font-size:.95rem;color:var(--muted)}
+  @media print{
+    .skip-link,.back-link,footer{display:none}
+    header{background:none;padding:0 0 12px;border-bottom:1px solid #000}
+    .logo,.logo-tag{color:#000}
+    main{max-width:none;padding:16px 0 0}
+    body,p,li,h1,h2,.lede,.terms-contact{color:#000}
+    a{color:#000}
+    h2{break-after:avoid;page-break-after:avoid}
+    p,li{orphans:3;widows:3}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <a href="/" class="logo">PV Junk<span class="logo-tag">Space. Reclaimed.</span></a>
+  <a href="/" class="back-link">← Back to home</a>
+</header>
+
+<main id="main">
+  <h1>PV Junk Commercial Service Terms</h1>
+  <p class="lede">Effective December 21, 2026</p>
+
+  <h2>How these terms fit together</h2>
+  <p>These Commercial Service Terms apply to businesses, property managers, and other commercial clients. They add to our Service Terms at <a href="/terms">pvjunk.com/terms</a>, which still apply. If the two conflict, these Commercial Service Terms control. Your accepted quote lists your service locations, your plan or on-call service, your rates and fees, and your contacts, and it controls over both sets of terms. The parts of our Service Terms written for homeowners don't apply to commercial service, such as having an adult on site, walking through with the crew, and paying on site.</p>
+
+  <h2>Locations and loads</h2>
+  <p>Your quote lists each location we'll service, such as each dumpster enclosure at a property. One visit covers all listed locations. A full load is our truck bed and trailer. We measure partial loads in quarter loads, rounded up to the next quarter, based on the volume our crew documents with photos at each visit.</p>
+
+  <h2>Your rates are pre-approved</h2>
+  <p>The load rates and specialty-item fees on your quote are agreed in advance. We bill documented volume at those rates without asking for approval at each visit. If something isn't covered by your quote, we'll quote it and get your approval before doing that work.</p>
+
+  <h2>Who can request service</h2>
+  <p>We take service requests, approvals, and schedule changes from the contacts named on your quote. You can add or change contacts by email. We don't take instructions from residents or tenants.</p>
+
+  <h2>Items left at your locations</h2>
+  <p>You confirm that items left at your locations have been abandoned and that you have the authority to have us remove them. If someone says an item we removed belonged to them, you're responsible for handling that claim, as our Service Terms explain.</p>
+
+  <h2>Items we can't take, and specialty items</h2>
+  <p>The items our Service Terms say we can't take, such as paint, chemicals, motor oil, and propane tanks, will be left in place. We'll note them with photos on your invoice so you can arrange disposal. Specialty items, such as mattresses, electronics, tires, and appliances with refrigerant, are billed at the fees on your quote, in addition to load charges.</p>
+
+  <h2>On-call service</h2>
+  <p>On-call service has no monthly fee and no contract, and you can stop at any time. Call, text, or email to request a visit, and we'll clear all your listed locations within 5 business days, except when weather or access problems delay us. Each visit is billed by the load at the rates on your quote, with the minimum charge listed there.</p>
+
+  <h2>Service plans</h2>
+  <p>Each plan includes:</p>
+  <ul>
+    <li>Scheduled visits at the frequency on your quote, with up to one full load included per visit</li>
+    <li>Cleanup of loose bags, debris, and litter around each dumpster enclosure</li>
+    <li>Priority scheduling ahead of on-call requests</li>
+    <li>"No Bulk Items" signs installed at each listed location at no charge. The signs are yours to keep, and we can replace damaged or missing signs for $25 per sign, installed.</li>
+  </ul>
+  <p>Included volume applies to each visit. Volume you don't use doesn't carry over to later visits. Extra volume is billed at the additional-load rate on your quote. Plans don't include emptying dumpsters or power washing.</p>
+  <p>We'll set visit days with you. If weather, a holiday, or blocked access moves a visit, we'll reschedule it within 3 business days. If we miss a visit and can't make it up, we'll credit the plan fee for that visit: the full monthly fee on a monthly plan, or half the monthly fee on a bi-weekly plan. If you skip or cancel a scheduled visit, your plan fee doesn't change.</p>
+
+  <h2>Clean Curb Guarantee</h2>
+  <p>If we miss bulk items that were at a location during a scheduled plan visit, tell us within 3 days, with a photo if you can. We'll come back and remove them at no charge. Items placed after our visit are handled at your next scheduled visit, or sooner as an on-call request.</p>
+
+  <h2>Access and trip fees</h2>
+  <p>Keep enclosures reachable for our truck and trailer, and give us any gate codes or keys we need. If one location is blocked when we arrive, we'll service the others. We'll come back to the blocked one at the next scheduled visit, or sooner at on-call rates if you ask. The trip fee in our Service Terms applies only if we can't reach any of your locations.</p>
+
+  <h2>Plan length and canceling</h2>
+  <p>Plans run for 12 months from the start date on your quote. Either of us can cancel a plan with 60 days' written notice, and email counts. Plan fees continue through the notice period. After 12 months, the plan continues month to month on the same terms until either of us cancels with 60 days' written notice. We may pause or end service if an invoice is more than 60 days past due.</p>
+
+  <h2>90-day credit</h2>
+  <p>If you start with on-call service, we'll send you a summary of every pickup after 90 days. If you start a 12-month plan within 30 days of that summary, we'll credit your on-call charges from those 90 days that you've paid toward your plan fees, up to two months of plan fees. The credit goes on your first plan invoices, has no cash value, and can't be transferred. If you cancel the plan before the end of its first 12 months, or we end it because of nonpayment, the amount you were credited is added to your final invoice.</p>
+
+  <h2>Pricing and terms during your plan</h2>
+  <p>Your plan price, rates, and fees stay the same for the first 12 months. After that, we may change them with at least 60 days' written notice. If you cancel during that notice period, your current prices apply until service ends. Adding or removing locations changes your price, and we'll confirm the new price in writing before it takes effect.</p>
+  <p>The version of these terms and our Service Terms in effect when you approved your quote applies for the first 12 months of your plan. After that, updated terms apply once we've given you at least 60 days' written notice.</p>
+
+  <h2>Billing</h2>
+  <p>Plan fees are billed monthly in advance. On-call visits, additional loads, and specialty items are billed after each visit. Every invoice includes before-and-after photos and the documented volume. Invoices are due within 30 days, and the late fee and returned-payment fee in our Service Terms apply. If you question a load size or charge, tell us within 15 days of the invoice date and we'll go over the photos with you. The part you aren't disputing is still due on time.</p>
+
+  <h2>Insurance and liability</h2>
+  <p>We'll provide a certificate of insurance on request. If you need to be named as an additional insured, tell us before service starts. The liability limit in our Service Terms applies to each visit. For a plan visit, "the amount you paid for that job" means the plan fee for the month the visit falls in.</p>
+
+  <p class="terms-contact">PV Junk LLC &nbsp;|&nbsp; Fully insured &nbsp;|&nbsp; <a href="tel:4842380809">(484) 238-0809</a> &nbsp;|&nbsp; <a href="mailto:info@pvjunk.com">info@pvjunk.com</a></p>
+</main>
+
+<footer>
+  <div class="footer-brand">PV Junk<span class="footer-brand-tag">Space. Reclaimed.</span></div>
+  <div class="footer-info">
+    Junk Removal &amp; Organization Services<br>
+    <a href="mailto:info@pvjunk.com">info@pvjunk.com</a> &nbsp;·&nbsp;
+    <a href="tel:4842380809">(484) 238-0809</a>
+  </div>
+  <div class="footer-copy"><a href="/accessibility.html">Accessibility</a> &nbsp;·&nbsp; <a href="/terms">Service Terms</a> &nbsp;·&nbsp; <a href="/commercial-terms">Commercial Terms</a> &nbsp;·&nbsp; © 2026 PV Junk LLC. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
