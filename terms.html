@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Last updated: 2026-12-20 (new page: Service Terms, effective Dec 21, 2026; template copied from accessibility.html. Text is legal copy: do not reword.) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Terms | PV Junk</title>
+<meta name="description" content="PV Junk Service Terms for junk removal jobs: quotes, pricing, items we can and can&#x27;t take, scheduling, payment, cancellation and liability.">
+<link rel="canonical" href="https://pvjunk.com/terms">
+<meta name="robots" content="index, follow">
+
+<!-- Fonts (match main site) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #2b3f6b; --navy-dark: #1e2e50; --navy-deeper: #162240;
+    --navy-light: #3a5080; --white: #ffffff; --off-white: #f6f8fc;
+    --light-gray: #e8edf5; --muted: #5a6377; --text-dark: #1a2540;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text-dark);line-height:1.6}
+
+  /* Accessibility — same patterns as main site */
+  .skip-link{position:absolute;top:-100px;left:0;background:var(--navy-dark);color:var(--white);padding:14px 20px;z-index:10001;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:0 0 6px 0;transition:top .15s}
+  .skip-link:focus{top:0;outline:2px solid #FFC107;outline-offset:-2px}
+  *:focus-visible{outline:2px solid #FFC107;outline-offset:2px;border-radius:2px}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+
+  /* Header — simplified version of main nav */
+  header{background:var(--navy-dark);padding:24px 5%;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'PT Serif',serif;color:var(--white);font-size:1.4rem;font-weight:700;text-decoration:none;letter-spacing:-.2px}
+  .logo-tag{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.78);font-weight:600;display:block;margin-top:2px;line-height:1}
+  .back-link{color:rgba(255,255,255,0.85);text-decoration:none;font-size:.92rem;font-weight:500;font-family:'DM Sans',sans-serif;transition:color .2s}
+  .back-link:hover{color:var(--white)}
+
+  /* Main content */
+  main{max-width:760px;margin:0 auto;padding:80px 5% 100px}
+  h1{font-family:'PT Serif',serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:700;color:var(--text-dark);margin-bottom:12px;line-height:1.15}
+  .lede{font-size:1.1rem;color:var(--muted);margin-bottom:48px;font-weight:300}
+  h2{font-family:'PT Serif',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin:40px 0 16px;line-height:1.25}
+  p{margin-bottom:16px;color:var(--text-dark);font-size:1rem}
+  ul{margin:0 0 20px 22px;color:var(--text-dark)}
+  ul li{margin-bottom:8px;font-size:1rem}
+  a{color:var(--navy);text-decoration:underline;font-weight:500}
+  a:hover{color:var(--navy-dark)}
+  .meta{margin-top:48px;padding-top:24px;border-top:1px solid var(--light-gray);font-size:.88rem;color:var(--muted)}
+  .contact-cta{background:var(--off-white);padding:24px 28px;border-radius:10px;margin:32px 0;border-left:4px solid var(--navy)}
+  .contact-cta p{margin-bottom:8px}
+  .contact-cta p:last-child{margin-bottom:0}
+
+  /* Footer — matches main site */
+  footer{background:var(--navy-deeper);color:var(--white);padding:50px 5% 40px;text-align:center}
+  .footer-brand{font-family:'PT Serif',serif;font-weight:700;font-size:1.1rem;color:rgba(255,255,255,0.85);letter-spacing:-.2px}
+  .footer-brand-tag{font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.78);font-weight:600;display:block;margin-top:2px;line-height:1}
+  .footer-info{font-size:.82rem;color:rgba(255,255,255,0.78);margin:18px 0;line-height:1.9}
+  .footer-info a{color:rgba(255,255,255,0.85);text-decoration:underline}
+  .footer-info a:hover{color:var(--white)}
+  .footer-copy{font-size:.76rem;color:rgba(255,255,255,0.72)}
+  .footer-copy a{color:rgba(255,255,255,0.85);text-decoration:underline}
+  .footer-copy a:hover{color:var(--white)}
+
+  @media (max-width:600px){
+    main{padding:50px 5% 70px}
+    header{padding:18px 5%}
+  }
+  /* Terms pages: contact line + print layout (full text visible, no site chrome) */
+  .terms-contact{margin-top:48px;padding-top:24px;border-top:1px solid var(--light-gray);font-size:.95rem;color:var(--muted)}
+  @media print{
+    .skip-link,.back-link,footer{display:none}
+    header{background:none;padding:0 0 12px;border-bottom:1px solid #000}
+    .logo,.logo-tag{color:#000}
+    main{max-width:none;padding:16px 0 0}
+    body,p,li,h1,h2,.lede,.terms-contact{color:#000}
+    a{color:#000}
+    h2{break-after:avoid;page-break-after:avoid}
+    p,li{orphans:3;widows:3}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <a href="/" class="logo">PV Junk<span class="logo-tag">Space. Reclaimed.</span></a>
+  <a href="/" class="back-link">← Back to home</a>
+</header>
+
+<main id="main">
+  <h1>PV Junk Service Terms</h1>
+  <p class="lede">Effective December 21, 2026</p>
+
+  <h2>Your quote and any changes</h2>
+  <p>These terms and your accepted quote make up our agreement for your job. You accept them when you approve your quote by signature, text, email, or online. The quote lists the work and price. It's good for 30 days from the date we issue it unless it says otherwise. If your quote and these terms ever say different things, your quote controls.</p>
+  <p>Pricing is based on the volume and type of items removed. If the actual volume falls outside the range on your quote, or the items, access, or other job details change, we'll explain any price change before we start the affected work. Both sides must agree to changes in writing, which includes text or email.</p>
+
+  <h2>What you can ask us to remove</h2>
+  <p>Please only set out items you own or have permission to remove. If you manage a property or are handling an estate, make sure you have the owner's or other required permission before booking. If you book removal of items you don't have the right to remove, you're responsible for any claims that result.</p>
+  <p>Set aside anything you want to keep and point out anything that should stay. Please check drawers, boxes, bags, and pockets before we arrive. We're not responsible for contents left inside items you approve for removal.</p>
+  <p>Once we've taken the items you approved, they belong to us to donate, recycle, resell, or dispose of. We don't pay out proceeds from resale. If you think something was taken by mistake, contact us right away. Once items leave your property, we can't guarantee we'll be able to recover them.</p>
+
+  <h2>Getting ready for your job</h2>
+  <p>Please empty refrigerators, freezers, washers, and other appliances, and disconnect any water and gas lines before we arrive. Our crew doesn't disconnect utilities. If a gas appliance is still connected when we arrive, we may charge an extra fee or leave that appliance behind.</p>
+
+  <h2>On the day of your job</h2>
+  <p>We'll give you an arrival window. Traffic, weather, and earlier jobs can affect our timing, so the window is our best estimate. We'll let you know if we're running late. We're not responsible for costs caused by a delay.</p>
+  <p>An adult (18 or older) should be on site when we arrive to show us what's going and what's staying. If no one can be there, tell us when you book and we'll arrange a no-contact pickup with the items clearly marked or set outside. Before our crew leaves, take a quick look with them to confirm that everything you wanted gone is loaded and nothing you're keeping was taken.</p>
+
+  <h2>Access, safety, and items we can't take</h2>
+  <p>Please tell us about stairs, tight spaces, parking restrictions, and anything else that affects access. Make sure we have permission to enter and a safe, clear path to the items.</p>
+  <p>We can't take hazardous chemicals, paint, motor oil, asbestos, propane tanks, car batteries, medical waste, or biohazardous materials. If we find any of these mixed in with your items, we'll leave them behind. Some items carry extra disposal fees, such as electronics, mattresses, tires, and appliances with refrigerant. Those fees will be listed on your quote. If you're not sure about something, ask us before booking.</p>
+  <p>Jobs involving pests such as bed bugs, mold, animal waste, or heavy accumulation (hoarding) can need extra time, protective gear, or special disposal. We may charge more for these conditions or decline the job, and we'll tell you before we begin.</p>
+  <p>We may stop or decline work if it isn't safe, if we can't access the items, or if the work is outside the accepted quote. We'll explain what's changed and talk through your options before going further.</p>
+
+  <h2>Property damage</h2>
+  <p>We take care around your property and are fully insured. Let us know about fragile areas or existing damage before we start. We're not responsible for damage that was already there. Moving bulky items through tight spaces can cause minor scuffs, so please raise any concerns about the route before we begin. If we point out that a route or item could cause damage and you ask us to go ahead, we won't be responsible for the damage we warned you about.</p>
+  <p>If you think we damaged something, tell us within 72 hours of the job being completed, with photos if you can, so we can look into it.</p>
+
+  <h2>Limits on our liability</h2>
+  <p>We aren't liable for indirect or consequential losses, such as lost income, lost profits, or costs caused by delays. For any other claim related to a job, our total liability is limited to $500 or the amount you paid for that job, whichever is less. These terms don't limit any rights you have under applicable law.</p>
+
+  <h2>Payment</h2>
+  <p>Residential jobs are paid on site when the work is complete. Commercial invoices are due within 30 days of the invoice date. Commercial balances past due may be charged a late fee of 1.5% per month, plus reasonable collection costs. If your quote lists different payment terms, a deposit, or specific payment methods, those apply to your job.</p>
+  <p>If a check is returned or a payment is declined or reversed, we may charge a $35 returned-payment fee, and the full balance is due right away. We review damage claims once the job has been paid in full.</p>
+
+  <h2>Canceling or rescheduling</h2>
+  <p>If you need to cancel or move your appointment, call or email us as soon as you can. If you cancel with less than 24 hours' notice, or our crew arrives and can't do the job because the items aren't accessible or no one is available to let us in, we may charge a $75 trip fee. If weather or site conditions make the job unsafe, we'll contact you to find another time, at no charge. This doesn't affect any cancellation rights you have under applicable law.</p>
+
+  <h2>Text messages</h2>
+  <p>If you give us a mobile number, you agree that we may text you about your quote and job, including scheduling, reminders, and updates. Message and data rates may apply. Reply STOP at any time to opt out.</p>
+
+  <h2>Job photos and video</h2>
+  <p>We may take photos or video before, during, or after the job to document the items and work area, including in case a question or dispute comes up. Our videos don't record sound. We may also use photos or video that don't identify you on our website, on social media, or in other marketing. We won't publish your name, address, faces, license plates, or other details that identify you or your property.</p>
+
+  <h2>Resolving problems</h2>
+  <p>If something goes wrong, please contact us first so we can try to make it right. If we can't resolve it together, these terms are governed by Pennsylvania law, and any dispute will be handled in the courts of Montgomery County, Pennsylvania.</p>
+
+  <h2>Other terms</h2>
+  <p>We may update these terms from time to time. The version posted when you approved your quote applies to your job. If any part of these terms is found unenforceable, the rest still applies. If you're a business or property manager, our Commercial Service Terms at <a href="/commercial-terms">pvjunk.com/commercial-terms</a> also apply.</p>
+
+  <p class="terms-contact">PV Junk LLC &nbsp;|&nbsp; Fully insured &nbsp;|&nbsp; <a href="tel:4842380809">(484) 238-0809</a> &nbsp;|&nbsp; <a href="mailto:info@pvjunk.com">info@pvjunk.com</a></p>
+</main>
+
+<footer>
+  <div class="footer-brand">PV Junk<span class="footer-brand-tag">Space. Reclaimed.</span></div>
+  <div class="footer-info">
+    Junk Removal &amp; Organization Services<br>
+    <a href="mailto:info@pvjunk.com">info@pvjunk.com</a> &nbsp;·&nbsp;
+    <a href="tel:4842380809">(484) 238-0809</a>
+  </div>
+  <div class="footer-copy"><a href="/accessibility.html">Accessibility</a> &nbsp;·&nbsp; <a href="/terms">Service Terms</a> &nbsp;·&nbsp; <a href="/commercial-terms">Commercial Terms</a> &nbsp;·&nbsp; © 2026 PV Junk LLC. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

@@ -342,6 +342,9 @@
   .cf-recaptcha-wrap{margin:8px 0 14px;display:flex;justify-content:center}
   .cf-submit:hover:not(:disabled){background:var(--navy);transform:translateY(-1px)}
   .cf-submit:disabled{opacity:.6;cursor:not-allowed}
+  /* Terms notice under the submit button (informational only, no checkbox) */
+  .cf-terms-note{margin-top:12px;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
+  .cf-terms-note a{color:var(--navy);text-decoration:underline}
   .cf-status{margin-top:14px;font-size:.88rem;padding:12px 14px;border-radius:6px;display:none;line-height:1.5}
   .cf-status.show{display:block}
   .cf-status.success{background:rgba(61,214,140,0.1);color:#1e6f48;border:1px solid rgba(61,214,140,0.35)}
@@ -637,7 +640,7 @@
     <a href="mailto:info@pvjunk.com">info@pvjunk.com</a> &nbsp;·&nbsp;
     <a href="tel:4842380809">(484) 238-0809</a>
   </div>
-  <div class="footer-copy"><a href="/accessibility.html">Accessibility</a> &nbsp;·&nbsp; © 2026 PV Junk LLC. All rights reserved.</div>
+  <div class="footer-copy"><a href="/accessibility.html">Accessibility</a> &nbsp;·&nbsp; <a href="/terms">Service Terms</a> &nbsp;·&nbsp; <a href="/commercial-terms">Commercial Terms</a> &nbsp;·&nbsp; © 2026 PV Junk LLC. All rights reserved.</div>
 </footer>
 
 <script>
@@ -732,6 +735,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="g-recaptcha" data-sitekey="6LdVyREtAAAAAAM8imd1RG0LTgInZvm612ilcPEj"></div>
       </div>
       <button type="submit" class="cf-submit" id="cfSubmit">Send Message</button>
+      <p class="cf-terms-note">All jobs are subject to our <a href="/terms">Service Terms</a>.</p>
       <div class="cf-status" id="cfStatus" role="status" aria-live="polite"></div>
     </form>
   </div>
