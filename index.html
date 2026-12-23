@@ -230,6 +230,7 @@
   @media(min-width:961px) and (max-width:1200px){.nav-links{gap:14px}.nav-links a{font-size:.76rem}.nav-cta-ai{padding:9px 12px}}
   /* Hero headline: the review's promise line, set in the old brand-H1 style */
   .hero-headline{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.05}
+  .hero-headline span{display:block}
   h1.hero-tag{font-weight:600}
   .hero-sub{color:rgba(255,255,255,0.78)}
   .hero-risk{font-size:.85rem;line-height:1.55;color:rgba(255,255,255,0.75);margin:-4px 0 2px}
@@ -327,7 +328,14 @@
 
   /* COUNTY CARDS */
   .counties-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:32px}
-  .county-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:28px 20px;text-align:center;transition:background .2s,transform .2s}
+  .county-card{position:relative;overflow:hidden;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:28px 20px;text-align:center;transition:background .2s,transform .2s}
+  /* Town boundary outline sits behind the check mark and text */
+  .county-outline{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);z-index:0;pointer-events:none}
+  .county-outline path{fill:rgba(255,255,255,0.035);stroke:rgba(255,255,255,0.2);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .county-card:hover .county-outline path{stroke:rgba(255,255,255,0.3)}
+  .county-icon,.county-name,.county-state{position:relative;z-index:1}
+  .county-attrib{font-size:.68rem;color:rgba(255,255,255,0.55);margin:-20px 0 24px;text-align:right}
+  .county-attrib a{color:inherit}
   .county-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px)}
   .county-icon{width:36px;height:36px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1rem;color:rgba(255,255,255,0.8)}
   .county-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--white);margin-bottom:4px}
@@ -680,7 +688,7 @@
            pill above the headline. "Space. Reclaimed." stays as the brand line
            in the logo and footer. -->
       <h1 class="hero-tag">Junk removal in Norristown and Montgomery County, PA</h1>
-      <p class="hero-brand hero-headline">Junk gone. Price locked. No phone tag.</p>
+      <p class="hero-brand hero-headline"><span>Junk gone.</span> <span>Price locked.</span> <span>No phone tag.</span></p>
       <p class="hero-sub">Snap a few photos, see your price in under a minute, and we haul it away, often the same day. Serving Norristown, King of Prussia, Collegeville and all of Montgomery County.</p>
       <div class="ai-eyebrow">New · Instant Pricing</div>
       <div class="hero-btns">
@@ -934,13 +942,17 @@
     <p class="section-eyebrow">Where We Work</p>
     <h2 class="section-title">Service Areas</h2>
     <p class="areas-subtitle">Proudly serving <strong>Norristown, West Norriton, East Norriton, Lower Providence</strong> and nearby Montgomery County towns. Don't see your town? <a href="/service-areas.html" style="color:rgba(255,255,255,0.75);">View all towns we serve →</a></p>
+    <!-- Town outlines: simplified boundaries from OpenStreetMap (Nominatim, Dec 2026).
+         Map data © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright).
+         King of Prussia is a census place, so its outline is the census boundary. -->
     <div class="counties-grid">
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Norristown</div><div class="county-state">Montgomery County</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">West Norriton</div><div class="county-state">Montgomery County</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">East Norriton</div><div class="county-state">Montgomery County</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">King of Prussia</div><div class="county-state">Montgomery County</div></div>
-      <div class="county-card"><div class="county-icon">&#10003;</div><div class="county-name">Collegeville</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><svg class="county-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path d="M5.0 66.6 L14.7 67.2 L23.5 69.6 L35.0 75.9 L39.4 79.3 L51.8 83.6 L61.2 88.8 L73.4 92.1 L76.8 94.1 L95.0 46.5 L43.9 5.9 L6.0 55.9 L10.6 59.3Z"/></svg><div class="county-icon">&#10003;</div><div class="county-name">Norristown</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><svg class="county-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path d="M5.0 84.2 L9.4 85.4 L12.9 85.1 L23.5 80.1 L31.0 75.3 L38.9 71.2 L44.8 70.1 L53.1 69.9 L59.5 71.1 L65.5 73.2 L70.4 75.7 L74.9 76.5 L86.1 81.8 L91.8 82.4 L92.3 80.4 L83.4 74.8 L77.1 72.9 L71.2 72.6 L74.6 68.1 L71.8 66.0 L95.0 35.4 L84.1 27.0 L59.5 14.6Z"/></svg><div class="county-icon">&#10003;</div><div class="county-name">West Norriton</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><svg class="county-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path d="M5.0 41.6 L30.2 54.2 L73.7 88.5 L95.0 60.8 L29.0 11.5 L25.0 15.8Z"/></svg><div class="county-icon">&#10003;</div><div class="county-name">East Norriton</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><svg class="county-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path d="M5.0 31.3 L5.1 36.3 L7.1 41.7 L7.9 51.2 L9.7 52.9 L13.9 59.9 L24.0 79.0 L41.3 70.3 L68.4 78.2 L85.2 80.8 L89.6 82.7 L92.5 85.1 L93.3 83.1 L95.0 83.7 L88.8 71.3 L91.6 66.0 L92.4 60.8 L89.9 55.7 L87.5 58.4 L83.8 59.9 L84.7 45.3 L79.3 35.8 L85.8 32.3 L86.3 27.9 L72.6 21.6 L67.6 20.8 L53.9 15.4 L52.4 16.5 L52.5 15.3 L50.1 14.9 L40.3 15.3 L33.6 17.2 L24.2 22.3 L21.4 25.1 L8.7 30.6Z"/></svg><div class="county-icon">&#10003;</div><div class="county-name">King of Prussia</div><div class="county-state">Montgomery County</div></div>
+      <div class="county-card"><svg class="county-outline" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path d="M16.2 56.8 L52.6 85.0 L55.8 80.8 L74.4 95.0 L76.2 93.8 L77.5 92.1 L82.2 80.0 L83.8 68.0 L75.5 19.4 L77.4 10.7 L71.7 6.4 L56.7 5.0 L53.0 7.3 L55.8 12.6 L55.8 16.8 L52.1 17.9 L52.9 25.8 L49.0 24.8 L43.5 30.5 L43.0 30.2 L26.5 53.9 L21.3 49.9Z"/></svg><div class="county-icon">&#10003;</div><div class="county-name">Collegeville</div><div class="county-state">Montgomery County</div></div>
     </div>
+    <p class="county-attrib">Town outlines &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
   </div>
 </section>
 
