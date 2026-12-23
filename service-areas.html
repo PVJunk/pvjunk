@@ -84,6 +84,18 @@
   @media(max-width:960px){.counties{grid-template-columns:repeat(3,1fr)}.towns-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:36px}.hero-left p{max-width:none}.hero-stat-num{font-size:clamp(1.8rem,7vw,2.3rem);min-width:115px}.hero-stat-num.smaller{font-size:clamp(1.3rem,5vw,1.7rem)}}
   @media(max-width:600px){.counties{grid-template-columns:repeat(2,minmax(0,1fr))}.towns-grid{grid-template-columns:1fr}.cta-contacts{flex-direction:column;align-items:center}footer{flex-direction:column;align-items:center;text-align:center;gap:16px}.nav-right{gap:12px}.nav-back{font-size:.78rem;letter-spacing:0}.nav-cta-ai{padding:8px 14px;font-size:.82rem}}
+  .nav-phone{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:700;text-decoration:none;font-size:.88rem;white-space:nowrap}
+  .nav-phone svg{width:16px;height:16px;display:block}
+  .mobile-cta-bar{display:none}
+  @media(max-width:768px){
+    .nav-back{display:none}
+    .mobile-cta-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:990;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy-dark);box-shadow:0 -4px 20px rgba(0,0,0,0.3)}
+    .mobile-cta-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;font-weight:700;font-size:.95rem;text-decoration:none}
+    .mcb-quote{flex:2;background:linear-gradient(135deg,#FFC107,#FFB300);color:var(--navy-dark)}
+    .mcb-call,.mcb-text{flex:1;background:#fff;color:var(--navy-dark)}
+    body{padding-bottom:72px}
+  }
+  @media(max-width:480px){.nav-phone span{display:none}}
 </style>
 </head>
 <body>
@@ -98,9 +110,16 @@
   </a>
   <div class="nav-right">
     <a href="/" class="nav-back">&#8592; Back to Home</a>
+    <a href="tel:4842380809" class="nav-phone" aria-label="Call or text PV Junk at (484) 238-0809"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>(484) 238-0809</span></a>
     <a href="https://quote.pvjunk.com" target="_blank" rel="noopener" class="nav-cta-ai">✨ Instant Quote</a>
   </div>
 </nav>
+<!-- Mobile action bar: price or call/text, one tap from anywhere on the page -->
+<div class="mobile-cta-bar" aria-label="Quick actions">
+  <a href="https://quote.pvjunk.com" target="_blank" rel="noopener" class="mcb-quote">Get my price</a>
+  <a href="tel:4842380809" class="mcb-call">Call</a>
+  <a href="sms:4842380809" class="mcb-text">Text</a>
+</div>
 
 <div class="hero">
   <div class="hero-inner">
