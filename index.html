@@ -177,6 +177,21 @@
   .hero-ba-label{position:absolute;top:10px;left:10px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 11px;border-radius:4px;color:var(--white);z-index:2;box-shadow:0 2px 8px rgba(0,0,0,0.4)}
   .hero-ba-label-before{background:#c0392b}
   .hero-ba-label-after{background:#1d7a3e}
+  /* Before/after set: one job at a time in a fixed frame (matches the 1200x940 gallery photos) */
+  .hero-ba-carousel{display:flex;flex-direction:column;gap:10px;outline:none}
+  .hero-ba-carousel:focus-visible{box-shadow:0 0 0 2px #FFC107,0 20px 60px rgba(0,0,0,0.35)}
+  .ba-frame{position:relative;aspect-ratio:1200/940;border-radius:10px;overflow:hidden;background:var(--navy-deeper);touch-action:pan-y}
+  .ba-slide{position:absolute;inset:0;margin:0;display:none}
+  .ba-slide.is-active{display:block}
+  .ba-slide>img{width:100%;height:100%;object-fit:cover;display:block}
+  .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:100%}
+  .ba-pair .hero-ba-img{aspect-ratio:auto;height:100%;border-radius:0}
+  .ba-bar{display:flex;align-items:center;gap:10px;padding:0 4px}
+  .ba-caption{flex:1;margin:0;font-size:.85rem;color:rgba(255,255,255,0.75)}
+  .ba-nav{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.08);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px}
+  .ba-nav:hover{background:rgba(255,255,255,0.18)}
+  .ba-nav:focus-visible{outline:2px solid #FFC107;outline-offset:2px}
+  .ba-count{font-size:.8rem;color:rgba(255,255,255,0.6);min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums}
   /* Google rating badge — white card with official G logo, modeled on Google's review widget style. The G logo uses Google's brand colors (not a brand-palette choice — it's literally Google's mark). */
   /* Google rating badge — sits below the chip row in the hero left column.
      Sized to match the CTA buttons (max-width:520px) for visual rhythm. */
@@ -726,15 +741,50 @@
       </div>
     </div>
     <div class="hero-visual">
-      <!-- Before/After proof: photos are eager-loaded (above the fold) -->
-      <div class="hero-ba">
-        <div class="hero-ba-img">
-          <span class="hero-ba-label hero-ba-label-before">Before</span>
-          <img src="/images/before-gavin.jpg" alt="Cluttered basement before PV Junk cleanout" width="891" height="652">
+      <!-- Before/after set (v2): one job at a time, the visitor taps the arrows or
+           swipes. No auto-rotate on purpose. Job 1 loads with the page; the rest load
+           when shown. Without JavaScript the first job simply stays put. -->
+      <div class="hero-ba hero-ba-carousel" role="region" aria-roledescription="carousel" aria-label="Before and after jobs" tabindex="0">
+        <div class="ba-frame">
+          <figure class="ba-slide is-active" data-caption="Basement cleanout" aria-roledescription="slide" aria-label="1 of 8">
+            <div class="ba-pair">
+              <div class="hero-ba-img">
+                <span class="hero-ba-label hero-ba-label-before">Before</span>
+                <img src="/images/before-gavin.jpg" alt="Cluttered basement before PV Junk cleanout" width="891" height="652">
+              </div>
+              <div class="hero-ba-img">
+                <span class="hero-ba-label hero-ba-label-after">After</span>
+                <img src="/images/after-gavin.jpg" alt="Clean, organized basement after PV Junk cleanout" width="876" height="661">
+              </div>
+            </div>
+          </figure>
+          <figure class="ba-slide" data-caption="Shed taken down and hauled away" aria-roledescription="slide" aria-label="2 of 8">
+            <img src="/images/gallery/1-shed-cleared-sm.jpg" srcset="/images/gallery/1-shed-cleared-sm.jpg 800w, /images/gallery/1-shed-cleared.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a backyard pile of shed panels, lumber and brush along a wooden fence, then the same fence line with the debris completely removed" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Hot tub removal" aria-roledescription="slide" aria-label="3 of 8">
+            <img src="/images/gallery/2-hot-tub-removal-sm.jpg" srcset="/images/gallery/2-hot-tub-removal-sm.jpg 800w, /images/gallery/2-hot-tub-removal.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a wooden hot tub on a brick patio, then the patio with the hot tub removed" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Shed cleanout" aria-roledescription="slide" aria-label="4 of 8">
+            <img src="/images/gallery/3-shed-cleanout-sm.jpg" srcset="/images/gallery/3-shed-cleanout-sm.jpg 800w, /images/gallery/3-shed-cleanout.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a shed packed with toys, tools, a grill and tires, then the same shed emptied to a bare floor" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Finished room cleared out" aria-roledescription="slide" aria-label="5 of 8">
+            <img src="/images/gallery/4-finished-room-sm.jpg" srcset="/images/gallery/4-finished-room-sm.jpg 800w, /images/gallery/4-finished-room.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: boxes, bags, chairs and furniture piled against a wall, then the room cleared down to the bare floor" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Basement storage corner" aria-roledescription="slide" aria-label="6 of 8">
+            <img src="/images/gallery/5-basement-corner-sm.jpg" srcset="/images/gallery/5-basement-corner-sm.jpg 800w, /images/gallery/5-basement-corner.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a basement corner crowded with trash bags, lumber and bins, then the corner cleared with only a few storage bins left" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Living room cleared" aria-roledescription="slide" aria-label="7 of 8">
+            <img src="/images/gallery/6-living-room-sm.jpg" srcset="/images/gallery/6-living-room-sm.jpg 800w, /images/gallery/6-living-room.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a worn sofa covered in boxes in a wood-paneled living room, then the same room empty" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
+          <figure class="ba-slide" data-caption="Sitting room cleared" aria-roledescription="slide" aria-label="8 of 8">
+            <img src="/images/gallery/7-sitting-room-sm.jpg" srcset="/images/gallery/7-sitting-room-sm.jpg 800w, /images/gallery/7-sitting-room.jpg 1200w" sizes="(max-width: 880px) 92vw, 560px" alt="Before and after: a recliner, lamp, boxes and clutter in a small sitting room, then the room cleared with a cabinet and rug left in place" width="800" height="627" loading="lazy" decoding="async">
+          </figure>
         </div>
-        <div class="hero-ba-img">
-          <span class="hero-ba-label hero-ba-label-after">After</span>
-          <img src="/images/after-gavin.jpg" alt="Clean, organized basement after PV Junk cleanout" width="876" height="661">
+        <div class="ba-bar">
+          <p class="ba-caption" id="baCaption">Basement cleanout</p>
+          <button type="button" class="ba-nav" id="baPrev" aria-label="Previous job">&#8249;</button>
+          <span class="ba-count" id="baCount" aria-live="polite">1 of 8</span>
+          <button type="button" class="ba-nav" id="baNext" aria-label="Next job">&#8250;</button>
         </div>
       </div>
       <!-- Google rating, under the photos. Review count left off on purpose. -->
@@ -1348,5 +1398,45 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+
+<script>
+/* Before/after set: arrows, swipe and left/right keys. No auto-rotate. */
+(function(){
+  var box = document.querySelector('.hero-ba-carousel');
+  if (!box) return;
+  var slides = box.querySelectorAll('.ba-slide');
+  var cap = document.getElementById('baCaption');
+  var count = document.getElementById('baCount');
+  var i = 0, n = slides.length;
+  function warm(k){
+    var img = slides[(k + n) % n].querySelector('img[loading="lazy"]');
+    if (img) img.setAttribute('loading', 'eager');
+  }
+  function show(k){
+    slides[i].classList.remove('is-active');
+    i = (k + n) % n;
+    slides[i].classList.add('is-active');
+    cap.textContent = slides[i].getAttribute('data-caption') || '';
+    count.textContent = (i + 1) + ' of ' + n;
+    warm(i + 1);
+  }
+  document.getElementById('baPrev').addEventListener('click', function(){ show(i - 1); });
+  document.getElementById('baNext').addEventListener('click', function(){ show(i + 1); });
+  box.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+  });
+  var x0 = null, y0 = null;
+  var frame = box.querySelector('.ba-frame');
+  frame.addEventListener('touchstart', function(e){ var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive: true});
+  frame.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1);
+  });
+  warm(1);
+})();
+</script>
 </body>
 </html>
