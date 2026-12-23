@@ -86,6 +86,21 @@
     h2{break-after:avoid;page-break-after:avoid}
     p,li{orphans:3;widows:3}
   }
+
+  /* Footer matches the header bar: same 72px height and side padding, same DM Sans link style */
+  footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 40px;min-height:72px;padding:12px 5%;text-align:left}
+  .footer-info,.footer-copy{font-family:'DM Sans',sans-serif;font-size:.72rem;line-height:1.5;color:rgba(255,255,255,0.55);text-align:left;margin:0}
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+  .footer-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:.83rem;font-weight:500;letter-spacing:.5px;transition:color .2s}
+  .footer-links a:hover,.footer-links a:focus-visible{color:var(--white,#fff);text-decoration:underline}
+  .footer-links a.footer-phone{color:var(--white,#fff);font-weight:700;letter-spacing:.3px}
+  .footer-legal a{text-transform:uppercase}
+  @media(max-width:768px){
+    footer{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px 5%}
+    .footer-info,.footer-copy{text-align:center}
+    .footer-links{justify-content:center}
+    .footer-links a{padding:6px 0}
+  }
 </style>
 </head>
 <body>
@@ -173,11 +188,13 @@
     </div>
   </a>
   <div class="footer-info">
-    Junk Removal &amp; Organization Services<br>
-    <a href="mailto:info@pvjunk.com">info@pvjunk.com</a> &nbsp;·&nbsp;
-    <a href="tel:4842380809">(484) 238-0809</a>
+    <div class="footer-links"><a href="mailto:info@pvjunk.com">info@pvjunk.com</a><a href="tel:4842380809" class="footer-phone">(484) 238-0809</a></div>
+    <div>Junk Removal &amp; Organization Services</div>
   </div>
-  <div class="footer-copy"><a href="/accessibility.html">Accessibility</a> &nbsp;·&nbsp; <a href="/terms">Service Terms</a> &nbsp;·&nbsp; <a href="/commercial-terms">Commercial Terms</a> &nbsp;·&nbsp; © 2026 PV Junk LLC. All rights reserved.</div>
+  <div class="footer-copy">
+    <div class="footer-links footer-legal"><a href="/accessibility.html">Accessibility</a><a href="/terms">Service Terms</a><a href="/commercial-terms">Commercial Terms</a></div>
+    <div>© 2026 PV Junk LLC. All rights reserved.</div>
+  </div>
 </footer>
 
 </body>
