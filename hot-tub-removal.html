@@ -422,6 +422,21 @@
     .cta-contacts{flex-direction:column;align-items:center}
     footer{flex-direction:column;align-items:center;text-align:center;gap:16px}
   }
+  .nav-links a.nav-phone{display:inline-flex;align-items:center;gap:7px;color:var(--white);font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  .nav-phone svg{width:16px;height:16px;display:block}
+  .nav-phone-mobile{display:none}
+  /* Room for the phone number between laptop and tablet widths */
+  @media(min-width:961px) and (max-width:1200px){.nav-links{gap:14px}.nav-links a{font-size:.76rem}.nav-cta-ai{padding:9px 12px}}
+  .mobile-cta-bar{display:none}
+  @media(max-width:960px){
+    .nav-phone-mobile{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:10px;padding:8px 12px;border:1px solid rgba(255,255,255,0.3);border-radius:100px;color:var(--white);text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+    .nav-phone-mobile svg{width:16px;height:16px;display:block}
+    .mobile-cta-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:990;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy-dark);box-shadow:0 -4px 20px rgba(0,0,0,0.3)}
+    .mobile-cta-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;font-weight:700;font-size:.95rem;text-decoration:none}
+    .mcb-quote{flex:2;background:linear-gradient(135deg,#FFC107,#FFB300);color:var(--navy-dark)}
+    .mcb-call,.mcb-text{flex:1;background:#fff;color:var(--navy-dark)}
+    body{padding-bottom:72px}
+  }
 </style>
 </head>
 <body>
@@ -448,8 +463,10 @@
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
       </a>
     </li>
+    <li><a href="tel:+14842380809" class="nav-phone" aria-label="Call PV Junk at (484) 238-0809"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>(484) 238-0809</a></li>
     <li><a href="https://quote.pvjunk.com" target="_blank" rel="noopener" class="nav-cta nav-cta-ai">✨ Instant Quote</a></li>
   </ul>
+  <a href="tel:+14842380809" class="nav-phone-mobile" aria-label="Call PV Junk at (484) 238-0809"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></a>
   <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -471,6 +488,12 @@
 </div>
 
 
+<!-- Mobile action bar: price or call/text, one tap from anywhere on the page -->
+<div class="mobile-cta-bar" role="group" aria-label="Quick actions">
+  <a href="https://quote.pvjunk.com" target="_blank" rel="noopener" class="mcb-quote">Get my price</a>
+  <a href="tel:+14842380809" class="mcb-call">Call</a>
+  <a href="sms:+14842380809" class="mcb-text">Text</a>
+</div>
 
 <main id="main">
 
