@@ -470,6 +470,7 @@
   @media(max-width:960px){.pg-outline{opacity:.6;right:-10%;width:80vw;height:80vw}}
   @media(max-width:700px){.pg-list,.pg-offer-grid,.pg-reviews,.pg-photos{grid-template-columns:1fr}}
 </style>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 
@@ -940,6 +941,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (response.ok && result.success !== false) {
         status.className = 'cf-status show success';
+        if (window.pvTrack) window.pvTrack('contact_form_submit', { form: 'site', service_type: String(fd.get('serviceType') || '') });
         status.textContent = 'Thanks! Your message was sent. We\u2019ll be in touch within one business day.';
         form.reset();
         setTimeout(closeModal, 3500);

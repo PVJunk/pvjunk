@@ -703,6 +703,7 @@
     .rv-src{margin-left:0;width:100%}
   }
 </style>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 
@@ -1531,6 +1532,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (response.ok && result.success !== false) {
         status.className = 'cf-status show success';
+        if (window.pvTrack) window.pvTrack('contact_form_submit', { form: 'site', service_type: String(fd.get('serviceType') || '') });
         status.textContent = 'Thanks! Your message was sent. We\u2019ll be in touch within one business day.';
         form.reset();
         setTimeout(closeModal, 3500);
