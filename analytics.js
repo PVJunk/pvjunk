@@ -1,7 +1,7 @@
 /* PV Junk analytics: Google Analytics 4
    Used by every page on pvjunk.com and by the quote tool at quote.pvjunk.com.
 
-   THE ONE SETTING: paste your GA4 measurement ID below (it starts with "G-").
+   THE ONE SETTING: the GA4 measurement ID below (stream "PV Junk website").
    Until a real ID is there, nothing loads and nothing is sent.
 
    Both sites share the pvjunk.com cookie, so someone who goes from a page here
@@ -18,7 +18,7 @@
      booking_submitted     quote tool: a booking went through (tier, price, value, currency)
    No names, emails, phone numbers, addresses, quote numbers or photos are ever sent. */
 (function () {
-  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  var GA_MEASUREMENT_ID = 'G-EXZ2XS4FBM';
 
   var noop = function () {};
   var validId = /^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
