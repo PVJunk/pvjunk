@@ -652,6 +652,47 @@
     .footer-links{justify-content:center}
     .footer-links a{padding:6px 0}
   }
+
+  /* === REVIEWS (quoted Google reviews) === */
+  .reviews{background:var(--off-white)}
+  .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .rv-card{background:var(--white);border:1px solid var(--light-gray);border-radius:10px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;margin:0;box-shadow:0 4px 18px rgba(30,46,80,0.06)}
+  .rv-stars{color:#FBBC04;font-size:1.05rem;letter-spacing:3px;line-height:1}
+  .rv-card blockquote{margin:0;font-size:.95rem;line-height:1.65;color:var(--text-dark);flex:1}
+  .rv-card figcaption{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .rv-card figcaption strong{color:var(--navy-dark)}
+  .rv-src{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:.78rem}
+  .rv-g{width:14px;height:14px;display:block}
+  .rv-more{margin-top:28px;text-align:center}
+  .rv-more a{color:var(--navy);font-weight:600;text-decoration:underline}
+  /* === OFFER STACK === */
+  .offer{background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 64px;align-items:start}
+  .offer .section-title{margin-bottom:20px}
+  .offer-intro{color:var(--muted);font-size:1.05rem;line-height:1.7}
+  .offer-intro strong{color:var(--navy-dark)}
+  .offer-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;grid-row:span 2}
+  .offer-list li{display:flex;gap:14px;align-items:flex-start}
+  .offer-check{width:26px;height:26px;border-radius:50%;background:var(--navy-dark);color:#9de8c4;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;margin-top:1px}
+  .offer-list strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy-dark);margin-bottom:2px}
+  .offer-list span{font-size:.88rem;color:var(--muted);line-height:1.6}
+  .offer-promise{background:var(--navy-dark);color:var(--white);border-radius:10px;padding:24px 26px;border-left:4px solid #FFC107}
+  .offer-promise-title{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .offer-promise p{font-size:.92rem;line-height:1.65;color:rgba(255,255,255,0.85)}
+  .offer-discounts{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .offer-discount{background:var(--off-white);border:1px solid var(--light-gray);border-radius:10px;padding:20px 22px}
+  .offer-discount strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy-dark);margin-bottom:4px}
+  .offer-discount span{font-size:.88rem;color:var(--muted);line-height:1.6}
+  .offer-cta{grid-column:1 / -1;text-align:center;margin-top:8px}
+  @media(max-width:960px){
+    .rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .offer{grid-template-columns:1fr}
+    .offer-list{grid-row:auto}
+  }
+  @media(max-width:600px){
+    .rv-grid{grid-template-columns:1fr}
+    .offer-list,.offer-discounts{grid-template-columns:1fr}
+    .rv-src{margin-left:0;width:100%}
+  }
 </style>
 </head>
 <body>
@@ -987,6 +1028,46 @@
   </dialog>
 </section>
 
+<!-- Reviews: quoted word for word from PV Junk's Google reviews (read Dec 24, 2026).
+     "…" marks where a longer review was shortened. Don't edit the wording; add new ones the same way. -->
+<section class="reviews" id="reviews">
+  <p class="section-eyebrow">What Customers Say</p>
+  <h2 class="section-title">5 Stars on Google</h2>
+  <div class="rv-grid">
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>Don’t go anywhere else for junk removal. Easy to use AI tool. Just upload a picture of what you need taken away and it’ll spit out a quote that they actually stand by. …</blockquote>
+      <figcaption><strong>Mike B.</strong> · Hot tub removal<span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>Fantastic. PV Junk was on time, efficient and courteous. They protected the house and property with mats and drop clothes and did a general cleaning when done. Their estimate was solid with no extras. Well worth the price!</blockquote>
+      <figcaption><strong>Clay H.</strong><span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>… What really stuck with me is their motto: 'Space Reclaimed.' That is EXACTLY how I felt when it was over, like I had reclaimed my basement again after years of it being unusable. They didn't just haul junk, they gave me my space back. …</blockquote>
+      <figcaption><strong>Christina G.</strong> · Basement cleanout<span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>PV Junk was incredible to work with. Super professional and extremely polite; I was impressed with their communication before and during the process. You couldn't find a nicer group of guys!</blockquote>
+      <figcaption><strong>Christine G.</strong><span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>PV Junk did a fantastic job of demolishing our hot tub and hauling it away. Greg and Pat were easy to work with and very professional. Highly recommend them.</blockquote>
+      <figcaption><strong>Maria D.</strong> · Hot tub removal<span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+    <figure class="rv-card">
+      <span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>Great experience from start to finish. They showed up on time, worked quickly, and were professional and friendly throughout the whole process. Pricing was fair, and they made getting rid of everything incredibly easy. I would definitely use them again and recommend them to anyone needing junk removal.</blockquote>
+      <figcaption><strong>Chelsea G.</strong><span class="rv-src"><svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google review</span></figcaption>
+    </figure>
+  </div>
+  <p class="rv-more"><a href="https://share.google/ylnX2HoDWOlWmtXQ5" target="_blank" rel="noopener">Read all our reviews on Google →</a></p>
+</section>
+
 <section class="why" id="why">
   <div>
     <p class="section-eyebrow">Why PV Junk</p>
@@ -1011,6 +1092,40 @@
     <div class="step"><div class="step-num">2</div><div class="step-title">Schedule the Pickup</div><p class="step-desc">We confirm a time that works for you. Same-day and next-day appointments available.</p></div>
     <div class="step"><div class="step-num">3</div><div class="step-title">We Show Up</div><p class="step-desc">On schedule, ready to work. You don't lift a finger.</p></div>
     <div class="step"><div class="step-num">4</div><div class="step-title">All Cleared!</div><p class="step-desc">We haul everything away and leave your space clean.</p></div>
+  </div>
+</section>
+
+<!-- Offer stack: only what the site and the quote tool already promise. -->
+<section class="offer" id="offer">
+  <div class="offer-head">
+    <p class="section-eyebrow">What You Get</p>
+    <h2 class="section-title">Everything's Included.</h2>
+    <p class="offer-intro">From <strong>$145</strong> for a single item to <strong>$700</strong> for a full truckload. The price you see covers the whole job:</p>
+  </div>
+  <ul class="offer-list">
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Your price, instantly</strong><span>Snap a few photos. No name, email or phone needed.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>All the heavy lifting</strong><span>We load everything. You don't lift a finger.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Your home protected</strong><span>Removed without scratching your floors or walls.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Cleanup when we're done</strong><span>We haul everything away and leave your space clean.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Responsible disposal</strong><span>Recycled or donated whenever possible.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Same-day and next-day pickup</strong><span>Based on schedule and location.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>Licensed and insured</strong><span>Your property is protected.</span></div></li>
+    <li><span class="offer-check" aria-hidden="true">✓</span><div><strong>No hidden fees</strong><span>A clear quote before we start.</span></div></li>
+  </ul>
+  <div class="offer-promise">
+    <div class="offer-promise-title"><span aria-hidden="true">&#128274;</span> The Walk-Away Promise</div>
+    <p>Your price is locked. If the job is bigger than what you showed us, our crew will show you the new number before any work begins. Don't like it? We leave. You owe nothing.</p>
+  </div>
+  <div class="offer-discounts">
+    <div class="offer-discount"><strong>Price match</strong><span>Got a lower written quote from a licensed PA hauler for the same items and access conditions? Send it over and we'll match it.</span></div>
+    <div class="offer-discount"><strong>Veteran &amp; senior discount</strong><span>Active duty, veterans, and customers 65+ get a discount on every job. Mention it when we confirm and we'll apply it.</span></div>
+  </div>
+  <div class="offer-cta">
+    <a href="https://quote.pvjunk.com" target="_blank" rel="noopener" class="btn-ai">
+      <span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#ffffff"><path d="M11 2.5l1.3 5.2 5.2 1.3-5.2 1.3-1.3 5.2-1.3-5.2-5.2-1.3 5.2-1.3z"/><path d="M18 13l.7 2.8 2.8.7-2.8.7-.7 2.8-.7-2.8-2.8-.7 2.8-.7z"/></svg></span>
+      Get my instant price
+      <span class="ai-arrow">→</span>
+    </a>
   </div>
 </section>
 
