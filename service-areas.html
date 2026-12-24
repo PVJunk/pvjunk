@@ -50,6 +50,11 @@
   .hero-google-stars{color:#FBBC04;font-size:.9rem;letter-spacing:1px}
   .counties{background:var(--navy);padding:40px 5%;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .county-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:24px 16px;text-align:center}
+  .county-card{position:relative}
+  .county-link{color:inherit;text-decoration:none}
+  .county-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .county-card:focus-within{outline:2px solid #FFC107;outline-offset:2px}
+  .county-card:hover{border-color:rgba(255,255,255,0.3)}
   .county-name{font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:4px;overflow-wrap:break-word}
   .county-state{font-size:.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px}
   .towns-section{padding:56px 5%}
@@ -174,12 +179,12 @@
 </div>
 
 <div class="counties">
-  <div class="county-card"><div class="county-name">Norristown</div><div class="county-state">Montgomery County</div></div>
-  <div class="county-card"><div class="county-name">West Norriton</div><div class="county-state">Montgomery County</div></div>
-  <div class="county-card"><div class="county-name">East Norriton</div><div class="county-state">Montgomery County</div></div>
-  <div class="county-card"><div class="county-name">Lower Providence Township</div><div class="county-state">(Eagleville, Audubon, Trooper)</div><div class="county-state">Montgomery County</div></div>
-  <div class="county-card"><div class="county-name">King of Prussia</div><div class="county-state">Montgomery County</div></div>
-  <div class="county-card"><div class="county-name">Collegeville</div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-norristown.html" class="county-link">Norristown</a></div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-west-norriton.html" class="county-link">West Norriton</a></div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-east-norriton.html" class="county-link">East Norriton</a></div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-lower-providence.html" class="county-link">Lower Providence Township</a></div><div class="county-state">(Eagleville, Audubon, Trooper)</div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-king-of-prussia.html" class="county-link">King of Prussia</a></div><div class="county-state">Montgomery County</div></div>
+  <div class="county-card"><div class="county-name"><a href="/junk-removal-collegeville.html" class="county-link">Collegeville</a></div><div class="county-state">Montgomery County</div></div>
 </div>
 
 <section class="towns-section">
