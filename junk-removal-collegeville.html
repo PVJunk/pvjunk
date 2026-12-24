@@ -71,6 +71,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is the borough’s bulk pickup cheaper than PV Junk in Collegeville?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single item you can carry to the curb, often yes: the borough lists $10 to $55 per item. If it’s in the basement, there are several items, or you need it gone today, we carry it out from anywhere in the house, from $145 for one item to $700 for a full truck."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How much does junk removal cost in Collegeville?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -444,6 +452,12 @@
   .pg-outline{position:absolute;right:4%;top:50%;transform:translateY(-42%);width:min(42vw,520px);height:min(42vw,520px);pointer-events:none;z-index:0}
   .pg-outline path{fill:rgba(255,255,255,0.035);stroke:rgba(255,255,255,0.22);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .pg-hero .ht-hero-inner{position:relative;z-index:1}
+  .pg-local{background:var(--off-white)}
+  .pg-local-text{max-width:820px;margin-bottom:32px}
+  .pg-local-text p{font-size:1rem;line-height:1.7;color:var(--text-dark);margin-bottom:14px}
+  .pg-local .pg-list{margin-bottom:28px}
+  .pg-local-src{font-size:.85rem;color:var(--muted)}
+  .pg-local-src a{color:var(--navy)}
   .pg-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;max-width:960px}
   .pg-list li{display:flex;gap:14px;align-items:flex-start;font-size:.95rem;line-height:1.6;color:var(--muted)}
   .pg-list strong{display:block;color:var(--navy-dark);font-weight:600}
@@ -561,6 +575,22 @@
   </ul>
 </section>
 
+<!-- Local section: township rules read from the linked official source in Dec 2026. Re-check yearly. -->
+<section class="pg-local" id="local">
+  <p class="section-eyebrow">Local Know-How</p>
+  <h2 class="section-title">Collegeville Trash Rules, and Where We Fit</h2>
+  <div class="pg-local-text">
+    <p>Collegeville Borough’s trash is picked up weekly on Tuesdays with automated, borough-issued cans. Bulk items cost extra, item by item, through the borough’s hauler.</p>
+    <p>The borough lists $30 for a couch, $55 for a fridge, $55 for a TV and $15 for a mattress. For one item you can drag to the curb yourself, that’s often the cheaper choice. For a basement, several items, or anything you can’t lift, we’re the easier one.</p>
+  </div>
+  <ul class="pg-list">
+    <li><span class="ht-check" aria-hidden="true">✓</span><div><strong>Student rentals near Ursinus</strong>Apartment furniture and leftovers cleared at move-out.</div></li>
+    <li><span class="ht-check" aria-hidden="true">✓</span><div><strong>Older homes along Main Street</strong>Attics, basements and narrow stairs, handled without scratching walls.</div></li>
+    <li><span class="ht-check" aria-hidden="true">✓</span><div><strong>Whole cleanouts</strong>Estate and downsizing jobs priced by the truckload, not per item. <a href="/estate-cleanouts.html">Estate cleanouts</a></div></li>
+  </ul>
+  <p class="pg-local-src">Source: <a href="https://www.collegeville-pa.gov/services/sanitation/" target="_blank" rel="noopener">Collegeville Borough, Sanitation</a>. Rules change, so check with your township before you put items out.</p>
+</section>
+
 <section class="pg-offer" id="pricing">
   <p class="section-eyebrow">Upfront Pricing</p>
   <h2 class="section-title">One Price, No Surprises</h2>
@@ -628,6 +658,17 @@
       <p>Still have a question? <button type="button" class="contact-form-trigger" style="background:none;border:none;padding:0;color:var(--navy);font-weight:500;cursor:pointer;font-family:inherit;font-size:inherit;text-decoration:underline">Drop us a message.</button></p>
     </div>
     <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is the borough’s bulk pickup cheaper than PV Junk in Collegeville?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <p>For a single item you can carry to the curb, often yes: the borough lists $10 to $55 per item. If it’s in the basement, there are several items, or you need it gone today, we carry it out from anywhere in the house, from $145 for one item to $700 for a full truck.</p>
+          </div>
+        </div>
+      </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
           How much does junk removal cost in Collegeville?
