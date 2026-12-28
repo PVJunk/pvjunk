@@ -298,7 +298,10 @@
   /* Decorative watermark icon — sits behind card text. Aria-hidden in markup so it doesn't get read or indexed. */
   .service-card-bg{position:absolute;bottom:-18px;right:-18px;width:140px;height:140px;color:var(--navy-dark);opacity:.06;pointer-events:none;z-index:0;transition:opacity .25s}
   .service-card:hover .service-card-bg{opacity:.10}
-  .service-card>.service-name,.service-card>.service-desc{position:relative;z-index:1}
+  .service-card>.service-name,.service-card>.service-desc,.service-card>.service-bullets{position:relative;z-index:1}
+  .service-bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.45;color:var(--text-dark)}
+  .service-bullets li{display:flex;gap:8px}
+  .service-bullets li::before{content:'\2713';color:var(--navy);font-weight:600;flex-shrink:0}
   .service-name{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--navy-dark);margin-bottom:10px;line-height:1.2}
   .service-desc{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300}
   /* Linked service card (Hot Tub & Pool): title is the link, ::after covers the card so the whole card is clickable */
@@ -898,7 +901,7 @@
 <section class="services" id="services">
   <p class="section-eyebrow">What We Do</p>
   <h2 class="section-title">Our Services</h2>
-  <p class="services-intro">Whether it's a single-item pickup or a full property cleanout, residential or commercial, we handle the job from start to finish. Same-day service available in Norristown, West Norriton, East Norriton, and nearby Montgomery County towns.</p>
+  <p class="services-intro">Single items to full cleanouts, for homes and businesses. Same-day service in Norristown, West Norriton, East Norriton and nearby towns.</p>
 
   <!-- Residential services block -->
   <div class="services-block">
@@ -910,37 +913,37 @@
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M1 8h11v9H1zm12 3h5l4 5v2h-9zM4 17a2.5 2.5 0 100 5 2.5 2.5 0 000-5zm12 0a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg>
         <div class="service-name">Junk Removal</div>
-        <p class="service-desc">Furniture, appliances, electronics, mattresses, yard waste, and general household clutter — hauled away in a single visit. No job too big or small.</p>
+        <ul class="service-bullets"><li>Furniture, appliances and electronics</li><li>Mattresses, yard waste and clutter</li><li>One visit, any size job</li></ul>
       </div>
       <div class="service-card service-card-linked">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 2 11h2v10h7v-6h2v6h7V11h2zm0 5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
         <div class="service-name"><a href="/estate-cleanouts.html" class="service-card-link">Whole-Home & Estate Cleanouts</a></div>
-        <p class="service-desc">Compassionate, thorough cleanout services for estates, downsizing, and full-property clearances. We handle the heavy lifting with care and discretion.</p>
+        <ul class="service-bullets"><li>Estates, downsizing and full-home clearances</li><li>Heavy lifting done for you</li><li>Handled with care and discretion</li></ul>
         <p class="service-more" aria-hidden="true">Estate cleanout details →</p>
       </div>
       <div class="service-card service-card-linked">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M2 13h7v8H2zm9 0h7v8h-7zM6 3h12v8H6zm2 2v4h2V5zm6 0v4h2V5z"/></svg>
         <div class="service-name"><a href="/garage-basement-attic-cleanouts.html" class="service-card-link">Garage, Basement & Attic Cleanouts</a></div>
-        <p class="service-desc">Reclaim the spaces you've been avoiding. Old boxes, holiday decorations, lawn equipment, broken furniture — gone in one trip.</p>
+        <ul class="service-bullets"><li>Old boxes and holiday decorations</li><li>Lawn equipment and broken furniture</li><li>Gone in one trip</li></ul>
         <p class="service-more" aria-hidden="true">Cleanout details →</p>
       </div>
       <div class="service-card service-card-linked">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M2 13c0-3 2-5 5-5h10c3 0 5 2 5 5v3H2zm-1 4c0-1 1-2 2-2h18c1 0 2 1 2 2v4h-2v-2H3v2H1zM6 11v5m4-5v5m4-5v5m4-5v5"/></svg>
         <div class="service-name"><a href="/furniture-appliance-removal.html" class="service-card-link">Furniture & Appliance Removal</a></div>
-        <p class="service-desc">Couches, sectionals, mattresses, refrigerators, washers, dryers, treadmills, and more — removed without scratching your floors or walls.</p>
+        <ul class="service-bullets"><li>Couches, sectionals and mattresses</li><li>Fridges, washers, dryers and treadmills</li><li>No scratched floors or walls</li></ul>
         <p class="service-more" aria-hidden="true">Furniture removal details →</p>
       </div>
       <div class="service-card service-card-linked">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18v6c0 2-2 3-4 3H7c-2 0-4-1-4-3zM8 4c-1 1-1 3 0 5m4-5c-1 1-1 3 0 5m4-5c-1 1-1 3 0 5"/></svg>
         <!-- Links to the dedicated page; the link's ::after stretches over the whole card so the card is clickable -->
         <div class="service-name"><a href="/hot-tub-removal.html" class="service-card-link">Hot Tub & Pool Removal</a></div>
-        <p class="service-desc">Specialty removals including hot tubs, above-ground pools, and large outdoor equipment. We bring the tools and the muscle.</p>
+        <ul class="service-bullets"><li>Hot tubs and above-ground pools</li><li>Large outdoor equipment</li><li>We bring the tools and the muscle</li></ul>
         <p class="service-more" aria-hidden="true">Hot tub removal details →</p>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h18v3H3zm0 7h18v3H3zm0 7h18v3H3zM5 6h2v4H5zm4 0h3v4H9zm5 0h3v4h-3zm-9 7h3v4H5zm5 0h2v4h-2zm4 0h4v4h-4z"/></svg>
         <div class="service-name">Home Organization & Decluttering</div>
-        <p class="service-desc">More than removal — we help sort, organize, and create systems that keep your home functional long after we leave.</p>
+        <ul class="service-bullets"><li>Sorting and organizing</li><li>Systems that keep your home working</li><li>More than removal</li></ul>
       </div>
     </div>
   </div>
@@ -955,32 +958,32 @@
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3h6c1 0 2 1 2 2v2h4c1 0 1 1 1 2v11c0 1 0 1-1 1H3c-1 0-1 0-1-1V9c0-1 0-2 1-2h4V5c0-1 1-2 2-2zm0 4h6V5H9zm2 6v3h2v-3z"/></svg>
         <div class="service-name"><a href="/office-cleanouts.html" style="color:inherit">Office Cleanouts</a></div>
-        <p class="service-desc">Desks, cubicles, file cabinets, electronics, and old office equipment cleared fast with minimal disruption to your business operations.</p>
+        <ul class="service-bullets"><li>Desks, cubicles and file cabinets</li><li>Electronics and old office equipment</li><li>Cleared fast, with little disruption</li></ul>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 3c-3 0-6 3-6 6v3h12v-3c0-3-3-6-6-6zM4 13h16v3H4zm4 5h8v3H8z"/></svg>
         <div class="service-name"><a href="/construction-debris-removal.html" style="color:inherit">Construction & Buildout Debris</a></div>
-        <p class="service-desc">Drywall, lumber, tile, flooring, and renovation waste removed on your project's schedule. We work around your trades.</p>
+        <ul class="service-bullets"><li>Drywall, lumber, tile and flooring</li><li>Renovation waste</li><li>On your project's schedule</li></ul>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h3l1 3h15l-3 9H8L7 18h13v2H6a1 1 0 01-1-1l1-4L4 5H2zm6 18a2 2 0 100 2 2 2 0 000-2zm10 0a2 2 0 100 2 2 2 0 000-2z"/></svg>
         <div class="service-name">Retail & Warehouse Cleanouts</div>
-        <p class="service-desc">Shelving, fixtures, leftover inventory, and end-of-lease cleanouts. We clear it all and leave the space turnover-ready.</p>
+        <ul class="service-bullets"><li>Shelving, fixtures and leftover inventory</li><li>End-of-lease cleanouts</li><li>Left turnover-ready</li></ul>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 3a5 5 0 100 10 5 5 0 000-10zm0 3a2 2 0 110 4 2 2 0 010-4zm-4 7L2 23l2 2 2-2 2 2 2-2 2 2 3-3z"/></svg>
         <div class="service-name"><a href="/tenant-turnover-cleanouts.html" style="color:inherit">Tenant Turnover Cleanouts</a></div>
-        <p class="service-desc">For landlords and property managers — fast cleanouts between tenants so units can be relisted and rented without delay.</p>
+        <ul class="service-bullets"><li>For landlords and property managers</li><li>Fast cleanouts between tenants</li><li>Units ready to relist sooner</li></ul>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 10V7a5 5 0 0110 0v3h2v12H5V10zm7 0V7a2 2 0 10-4 0v3zm-2 4a2 2 0 100 4 2 2 0 000-4z"/></svg>
         <div class="service-name">Storage Unit Cleanouts</div>
-        <p class="service-desc">Abandoned storage units cleared so facility operators can re-rent the space. We handle disposal, donation, and recycling responsibly.</p>
+        <ul class="service-bullets"><li>Abandoned units cleared</li><li>Ready for operators to re-rent</li><li>Disposal, donation and recycling</li></ul>
       </div>
       <div class="service-card">
         <svg class="service-card-bg" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 2 11h2v10h16V11h2zM8 12l2.5 2.5L8 17l1.5 1.5L12 16l2.5 2.5L16 17l-2.5-2.5L16 12l-1.5-1.5L12 13l-2.5-2.5z"/></svg>
         <div class="service-name">Foreclosure & Distressed Property Cleanouts</div>
-        <p class="service-desc">Discreet, thorough cleanouts for foreclosed homes, REO properties, and distressed assets. Get the property market-ready faster.</p>
+        <ul class="service-bullets"><li>Foreclosed homes and REO properties</li><li>Distressed assets</li><li>Discreet, thorough and market-ready faster</li></ul>
       </div>
     </div>
     <!-- Commercial CTA: AI tool is residential-only; businesses need a site visit -->
@@ -1106,14 +1109,14 @@
   <div>
     <p class="section-eyebrow">Why PV Junk</p>
     <h2 class="section-title">We're Your<br>Neighbors.</h2>
-    <p class="why-intro">We're not just another hauling service. We treat your home and belongings with real care and respect — because this is our community too.</p>
+    <p class="why-intro">Locally owned, and we treat your home like it's ours.</p>
   </div>
   <div class="why-panel">
     <ul class="why-list">
-      <li><div class="why-check">✓</div><div><div class="why-item-title">Fast & Reliable</div><div class="why-item-desc">Same-day and next-day appointments. We show up on time, every time.</div></div></li>
-      <li><div class="why-check">✓</div><div><div class="why-item-title">Upfront Pricing</div><div class="why-item-desc">No hidden fees. Get a clear quote before we start.</div></div></li>
-      <li><div class="why-check">✓</div><div><div class="why-item-title">Licensed & Insured</div><div class="why-item-desc">Fully insured for your peace of mind. Your property is protected.</div></div></li>
-      <li><div class="why-check">✓</div><div><div class="why-item-title">Locally Owned</div><div class="why-item-desc">We're a proud local business. Every job matters to us personally.</div></div></li>
+      <li><div class="why-check">✓</div><div><div class="why-item-title">Fast & Reliable</div><div class="why-item-desc">Same-day or next-day, on time.</div></div></li>
+      <li><div class="why-check">✓</div><div><div class="why-item-title">Upfront Pricing</div><div class="why-item-desc">Your price before we start.</div></div></li>
+      <li><div class="why-check">✓</div><div><div class="why-item-title">Licensed & Insured</div><div class="why-item-desc">Your property is protected.</div></div></li>
+      <li><div class="why-check">✓</div><div><div class="why-item-title">Locally Owned</div><div class="why-item-desc">Every job matters to us.</div></div></li>
     </ul>
   </div>
 </section>
