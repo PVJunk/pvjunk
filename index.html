@@ -440,6 +440,8 @@
      Images keep their native 1200x940 ratio (aspect-ratio + object-fit:contain) so nothing is cropped. */
   /* White bg: sits between Services (off-white) and Why (white); the Why panel is navy so the break still reads */
   .work{background:var(--white)}
+  .work .section-title{margin-bottom:16px}
+  .work-intro{font-size:1.15rem;line-height:1.6;color:var(--muted);margin-bottom:48px}
   .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none}
   .work-item{margin:0}
   /* 7 photos: center the lone last photo instead of leaving it stranded on the left */
@@ -900,7 +902,7 @@
 
 <section class="services" id="services">
   <p class="section-eyebrow">What We Do</p>
-  <h2 class="section-title">Our Services</h2>
+  <h2 class="section-title">Point and it's gone.</h2>
   <p class="services-intro">Single items to full cleanouts, for homes and businesses. Same-day service in Norristown, West Norriton, East Norriton and nearby towns.</p>
 
   <!-- Residential services block -->
@@ -1014,6 +1016,7 @@
 <section class="work" id="work">
   <p class="section-eyebrow">Our Work</p>
   <h2 class="section-title">Space. Reclaimed.</h2>
+  <p class="work-intro">The room you forgot you had.</p>
   <ul class="work-grid">
     <li class="work-item">
       <a href="/images/gallery/1-shed-cleared.jpg" class="work-link" data-caption="Shed taken down and hauled away">
@@ -1108,8 +1111,8 @@
 <section class="why" id="why">
   <div>
     <p class="section-eyebrow">Why PV Junk</p>
-    <h2 class="section-title">We're Your<br>Neighbors.</h2>
-    <p class="why-intro">Locally owned, and we treat your home like it's ours.</p>
+    <h2 class="section-title">Local guys who treat your home like ours.</h2>
+    <p class="why-intro">Clearing out a house is overwhelming. We make it the easy part.</p>
   </div>
   <div class="why-panel">
     <ul class="why-list">
